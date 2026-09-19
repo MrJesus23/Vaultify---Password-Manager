@@ -12,7 +12,8 @@ import RegisterScreen from "../screens/auth/RegisterScreen";
 import ConfirmEmailScreen from "../screens/auth/ConfirmEmailScreen";
 import BiometricScreen from "../screens/biometric/BiometricScreen";
 import SecurityScreen from "../screens/security/SecurityScreen";
-import SettingsScreen from "../screens/settings/settingsScreen";
+import SettingsScreen from "../screens/settings/SettingsScreen";
+import RecoveryKeyScreen from '../screens/settings/RecoveryKeyScreen';
 
 
 const Stack = createNativeStackNavigator();
@@ -79,7 +80,20 @@ export default function StackNavigator() {
                 presentation: "modal",
               }}
             />
+            <Stack.Screen
+              name="RecoveryKey"
+              component={RecoveryKeyScreen}
+              options={{
+                headerShown: true,
+                headerTitle: '🔑 Clave de recuperación',
+                headerStyle: { backgroundColor: Colors.surface },
+                headerTintColor: '#FFFFFF',
+                headerTitleStyle: { color: '#FFFFFF', fontWeight: 'bold' },
+                presentation: 'modal',
+              }}
+            />
           </>
+
         )}
       </Stack.Navigator>
     </NavigationContainer>

@@ -8,6 +8,7 @@ type AuthContextType = {
   user: User | null;
   isLoading: boolean;
   claveMaestra: string | null;
+  setClaveMaestra: (clave: string) => void;
   signUp: (email: string, password: string) => Promise<{ ok: boolean; mensaje: string }>;
   signIn: (email: string, password: string) => Promise<{ ok: boolean; mensaje: string }>;
   signOut: () => Promise<void>;
@@ -96,7 +97,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <AuthContext.Provider
-      value={{ session, user, isLoading, claveMaestra, signUp, signIn, signOut }}
+      value={{ session, user, isLoading, claveMaestra, setClaveMaestra, signUp, signIn, signOut }}
     >
       {children}
     </AuthContext.Provider>

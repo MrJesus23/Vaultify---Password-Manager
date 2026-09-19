@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
     View, Text, StyleSheet, ScrollView,
     TouchableOpacity, Switch, Alert, Linking
@@ -10,6 +10,7 @@ import {
     verificarPasswordsFiltradas,
     pedirPermisosNotificaciones
 } from '../../services/notifications.service';
+import { tieneClaveRecuperacion } from '../../services/recovery.service';
 
 type SeccionProps = {
     titulo: string;
@@ -51,6 +52,14 @@ export default function SettingsScreen({ navigation }: any) {
     const { user, signOut, claveMaestra } = useAuth();
     const [notifActualizacion, setNotifActualizacion] = useState(true);
     const [notifFiltradas, setNotifFiltradas] = useState(true);
+
+    const [recuperacionConfigurada, setRecuperacionConfigurada] = useState(false);
+
+    useEffect(() => {
+        if (user) {
+            tieneClaveRecuperacion(user.id).then(setRecuperacionConfigurada);
+        }
+    }, [user]);
 
     const handleSignOut = () => {
         Alert.alert(
@@ -127,8 +136,11 @@ export default function SettingsScreen({ navigation }: any) {
                 <Item
                     icono="🔑"
                     titulo="Clave de recuperación"
-                    subtitulo="Configura cómo recuperar tu cuenta"
-                    onPress={() => Alert.alert('Próximamente', 'Esta función estará disponible pronto')}
+                    subtitulo={recuperacionConfigurada
+                        ? '✅ Configurada — toca para actualizar'
+                        : '⚠️ Sin configurar — toca para configurar'
+                    }
+                    onPress={() => navigation.navigate('RecoveryKey')}
                 />
                 <View style={styles.separador} />
                 <Item
